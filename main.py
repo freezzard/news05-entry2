@@ -427,6 +427,7 @@ BRIEFS = [
     (26, "Istanbul snow alert; Fidan vows action", "stability 'whatever necessary'", "DAILY SABAH"),
     (27, "Humanoid makers hit funding freeze", "IPOs stall after frenzy", "CAIXIN"),
     (28, "Five Eyes pact strains under Trump", "partners share less", "L'EXPRESS"),
+    (29, "Russian strikes kill 12 in Ukraine", "123 drones, 25 cruise missiles overnight; Kyiv, Kaniv hit", "REUTERS"),
 ]
 
 KPIS = [
@@ -439,7 +440,7 @@ KPIS = [
 ]
 
 REGIONS = [
-    ("EUROPE", 9),
+    ("EUROPE", 10),
     ("ASIA", 7),
     ("MIDDLE EAST", 5),
     ("NORTH AMERICA", 5),
@@ -502,7 +503,7 @@ def build_canvas():
     fit_check(draw_obj, date_line, sans_bold_17, 330)
     date_w = draw_obj.textlength(date_line, font=sans_bold_17)
     draw_obj.text((CANVAS_W - MARGIN_X - date_w, 14), date_line, font=sans_bold_17, fill=RED)
-    sub_line = "28 DATED STORIES · 6 CONTINENTS · ALL TIMES UTC"
+    sub_line = "29 DATED STORIES · 6 CONTINENTS · ALL TIMES UTC"
     fit_check(draw_obj, sub_line, sans_bold_10, 330)
     sub_w = draw_obj.textlength(sub_line, font=sans_bold_10)
     draw_obj.text((CANVAS_W - MARGIN_X - sub_w, 38), sub_line, font=sans_bold_10, fill=SLATE)
@@ -664,7 +665,7 @@ def build_canvas():
         fit_check(draw_obj, region_name, sans_bold_10, 130)
         draw_obj.text((col_x0, bar_y + 1), region_name, font=sans_bold_10, fill=INK)
         bar_x = col_x0 + 132
-        bar_len = round(150 * region_count / 9)
+        bar_len = round(150 * region_count / 10)
         draw_obj.rectangle([bar_x, bar_y, bar_x + bar_len, bar_y + 12], fill=NAVY_SOFT)
         draw_obj.text((bar_x + bar_len + 5, bar_y + 1), str(region_count), font=sans_bold_10, fill=INK)
         bar_y = bar_y + 18
@@ -704,7 +705,7 @@ def build_canvas():
         if tick_above is False:
             draw_obj.text((label_x, tl_bar_y + 18), tick_label, font=sans_bold_9, fill=INK)
     brief_head_y = 848
-    draw_obj.text((MARGIN_X, brief_head_y), "IN BRIEF — 17 MORE STORIES, ALL DATED 5 DECEMBER 2026", font=serif_section, fill=INK)
+    draw_obj.text((MARGIN_X, brief_head_y), "IN BRIEF — 18 MORE STORIES, ALL DATED 5 DECEMBER 2026", font=serif_section, fill=INK)
     brief_y = 862
     brief_col_w = 493
     for brief_idx in range(17):
